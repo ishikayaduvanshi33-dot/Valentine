@@ -1,0 +1,187 @@
+Since you want "more website," I’ve leveled up the code to include more drama, better aesthetics, and a fully mobile-responsive design.
+This version adds floating hearts, confetti, and a "Love Meter" that fills up as he struggles to click the "No" button.
+The "Supercharged Valentine" Code
+Copy this and replace your old index.html file.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Question! 🥺❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4b6e;
+            --secondary: #4CAF50;
+            --bg: #fff0f3;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 75, 110, 0.2);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        h1 { color: var(--primary); font-size: 1.8rem; margin: 10px 0; }
+        
+        /* Love Meter */
+        #meter-container {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+        #meter-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn { background: var(--secondary); color: white; }
+        #noBtn { 
+            background: var(--primary); 
+            color: white; 
+            position: absolute; 
+            white-space: nowrap;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 75, 110, 0.3);
+            font-size: 20px;
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div class="gif-container">
+            <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIyc3pndmZ3YnoweXp3eXp3eXp3eXp3eXp3eXp3eXp3eXp3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/qUIm5wu6LAAog/giphy.gif" alt="Puppy Eyes">
+        </div>
+        <h1 id="headline">Will you be my Valentine?</h1>
+        <p id="subtext">Please say yes... 🥺</p>
+        
+        <div id="meter-container"><div id="meter-fill"></div></div>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="flee()" onclick="flee()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let fleeCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const meter = document.getElementById('meter-container');
+        const fill = document.getElementById('meter-fill');
+        const phrases = ["Are you sure?", "Think again!", "Pwease?", "Wrong button!", "Try harder!", "LOL no."];
+
+        function flee() {
+            fleeCount++;
+            
+            // Show the "Love Meter" after the first attempt
+            if(fleeCount === 1) meter.style.display = 'block';
+            
+            // Update meter and make "Yes" button grow
+            fill.style.width = Math.min(fleeCount * 10, 100) + '%';
+            yesBtn.style.transform = `scale(${1 + fleeCount * 0.1})`;
+            
+            // Randomly move No button
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Change the text on the No button to be sassy
+            noBtn.innerText = phrases[fleeCount % phrases.length];
+        }
+
+        function celebrate() {
+            const card = document.getElementById('card');
+            document.getElementById('headline').innerText = "YAY! IT'S A DATE! ❤️";
+            document.getElementById('subtext').innerText = "I love you! Get ready for the best day ever.";
+            document.getElementById('mainGif').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZpZ3F6Z3F6Z3F6Z3F6Z3F6Z3F6Z3F6Z3F6Z3F6Z3F6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lI4bYaloS9b0C4/giphy.gif";
+            
+            noBtn.style.display = 'none';
+            meter.style.display = 'none';
+
+            // Fire confetti
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+
+        // Create background hearts
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 500);
+    </script>
+</body>
+</html>
+
+What's New in This Version?
+ * The "Yes" Button Grows: Every time he tries to hit "No," the "Yes" button gets slightly bigger and harder to ignore.
+ * Sassy Button Text: The "No" button changes its text (e.g., "Are you sure?", "Pwease?") every time it jumps.
+ * Confetti: When he finally clicks "Yes," a burst of confetti covers the screen.
+ * Floating Hearts: A gentle rain of hearts in the background for extra "vibe."
+ * Love Meter: A progress bar that fills up with every failed "No" attempt.
+Would you like me to add a section where he can choose the date activity (like "Pizza," "Movie," or "Picnic") after he clicks Yes?
